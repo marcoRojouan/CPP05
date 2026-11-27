@@ -1,0 +1,57 @@
+#include "Bureaucrat.hpp"
+
+Bureaucrat::Bureaucrat(const std::string &name, int grade) : name(name), grade(grade) 
+{
+	if (grade < 1)
+		throw GradeTooHighException();
+	if (grade > 150)
+		throw GradeTooLowException();
+}
+
+Bureaucrat::~Bureaucrat(void)
+{
+	return ;
+}
+
+const char	*Bureaucrat::GradeTooHighException::what() const throw()
+{
+	return "Grade is too high";
+}
+
+const char	*Bureaucrat::GradeTooLowException::what() const throw()
+{
+	return "Grade is too low";
+}
+
+
+const std::string &Bureaucrat::getName(void) const
+{
+	return this->name;
+}
+
+int Bureaucrat::getGrade(void) const
+{
+	return this->grade;
+}
+
+void Bureaucrat::incrementGrade(void)
+{
+	grade--;
+
+	if (grade < 1)
+		throw GradeTooHighException();
+}
+
+void Bureaucrat::decrementGrade(void)
+{
+	grade++;
+
+	if (grade > 150)
+		throw GradeTooLowException();
+}
+
+std::ostream &operator<<(std::ostream &os, const Bureaucrat &b)
+{
+    os << b.getName() << ", bureaucrat grade " << b.getGrade() << ".";
+    return os;
+}
