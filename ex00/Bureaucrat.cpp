@@ -8,6 +8,21 @@ Bureaucrat::Bureaucrat(const std::string &name, int grade) : name(name), grade(g
 		throw GradeTooLowException();
 }
 
+Bureaucrat::Bureaucrat(const Bureaucrat& other) : name(other.name), grade(other.grade)
+{
+    std::cout << "Bureaucrat copy constructor called" << std::endl;
+    *this = other;
+}
+
+Bureaucrat& Bureaucrat::operator=(const Bureaucrat& other)
+{
+    std::cout << "Bureaucrat copy assignment operator called" << std::endl;
+
+    if (this != &other)
+		this->grade = other.grade;
+    return *this;
+}
+
 Bureaucrat::~Bureaucrat(void)
 {
 	return ;
@@ -22,7 +37,6 @@ const char	*Bureaucrat::GradeTooLowException::what() const throw()
 {
 	return "Grade is too low";
 }
-
 
 const std::string &Bureaucrat::getName(void) const
 {

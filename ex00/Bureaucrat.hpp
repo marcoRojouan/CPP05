@@ -14,6 +14,8 @@ class Bureaucrat {
 	public :
 
 		Bureaucrat(const std::string &name, int grade);
+		Bureaucrat(const Bureaucrat &other);
+        Bureaucrat &operator=(const Bureaucrat &other);
 		~Bureaucrat(void);
 		
 		class GradeTooHighException : public std::exception {
